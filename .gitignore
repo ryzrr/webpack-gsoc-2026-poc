@@ -1,0 +1,18 @@
+# Dependencies - never push these
+node_modules/
+
+# Generated output - optional, but cleaner to exclude
+project-1-sasot-cli/output/
+project-2-doc-integrity/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
