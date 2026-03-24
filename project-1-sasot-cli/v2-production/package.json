@@ -1,0 +1,13 @@
+{
+  "name": "webpack-sasot-cli-v2",
+  "version": "2.0.0",
+  "description": "Production-grade SaSOT pipeline - fixes all 5 issues found in v1",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate-mdx.mjs",
+    "clean": "rm -rf output && mkdir output"
+  },
+  "dependencies": {
+    "webpack": "^5.99.0"
+  }
+}

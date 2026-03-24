@@ -15,15 +15,21 @@ the core infrastructure proposed in my GSoC 2026 application.
 Reads `WebpackOptions.json` - webpack's own runtime validation schema -
 and auto-generates structured MDX documentation with typed frontmatter,
 AI-optimised summaries, and common-error annotations.
+
+*Note: This project is split into two versions to demonstrate architectural scaling:*
+- **`v1-basic`**: The initial prototype. Proved MDX generation is possible but struggled with Webpack's deep circular references.
+- **`v2-production`**: The architecturally sound, production-grade pipeline. Features bounded depth resolution, dynamic namespace discovery, and a true three-tier coverage dashboard.
+
 ```bash
-cd project-1-sasot-cli && npm install && npm run generate
+# Run the production-grade pipeline
+cd project-1-sasot-cli/v2-production && npm install && npm run generate
 ```
 
 **What it proves:**
 - `WebpackOptions.json` can be the documentation ground truth
-- $ref resolution works including circular reference detection  
-- Coverage report shows exactly which options are undocumented
-- Output MDX is ready to slot directly into webpack.js.org
+- $ref resolution works including deeply structured circular reference detection (`MAX_DEPTH`)
+- Three-tier coverage report shows exactly which options are completely undocumented
+- Output MDX utilizes a Two-Tier Authoring Model (Full Pages vs Todo Stubs) ready to slot indirectly into webpack.js.org
 
 ---
 

@@ -3,6 +3,7 @@ node_modules/
 
 # Generated output - optional, but cleaner to exclude
 project-2-doc-integrity/dist/
+project-1-sasot-cli/v2-production/output
 
 # OS files
 .DS_Store
