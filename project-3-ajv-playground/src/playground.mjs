@@ -54,7 +54,7 @@ function formatErrors(errors) {
 // ── Test configs ────────────────────────────────────────────────────────────
 const testCases = [
   {
-    label: "✅ VALID - Production config",
+    label: "✔ VALID - Production config",
     config: {
       mode: 'production',
       entry: './src/index.js',
@@ -67,7 +67,7 @@ const testCases = [
     }
   },
   {
-    label: "❌ INVALID - filename is a number",
+    label: "✖ INVALID - filename is a number",
     config: {
       mode: 'production',
       output: {
@@ -76,14 +76,14 @@ const testCases = [
     }
   },
   {
-    label: "❌ INVALID - mode is wrong string",
+    label: "✖ INVALID - mode is wrong string",
     config: {
       mode: 'superfast',   // must be 'development' | 'production' | 'none'
       entry: './src/index.js',
     }
   },
   {
-    label: "❌ INVALID - multiple errors at once",
+    label: "✖ INVALID - multiple errors at once",
     config: {
       mode: 'wrong',
       output: {
@@ -107,7 +107,7 @@ for (const testCase of testCases) {
   const valid = validate(testCase.config);
 
   if (valid) {
-    console.log('│  ✅ Config is valid - no errors found');
+    console.log('│  ✔ Config is valid - no errors found');
   } else {
     const formatted = formatErrors(validate.errors);
     console.log(`│  Found ${formatted.length} error(s):\n│`);

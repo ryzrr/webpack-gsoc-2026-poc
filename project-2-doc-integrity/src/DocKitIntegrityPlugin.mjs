@@ -27,7 +27,7 @@ export class DocKitIntegrityPlugin {
   apply(compiler) {
     // Hook 1: Notify when plugin initialises
     compiler.hooks.environment.tap(this.pluginName, () => {
-      console.log(`\n🔌 ${this.pluginName} initialised`);
+      console.log(`\n[Plugin] ${this.pluginName} initialised`);
       console.log(`   Watching docs: ${path.resolve(this.options.docsDir)}\n`);
     });
 
@@ -40,12 +40,12 @@ export class DocKitIntegrityPlugin {
           stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_SUMMARIZE,
         },
         () => {
-          console.log(`🔍 ${this.pluginName}: Starting documentation link audit...\n`);
+          console.log(`[Audit] ${this.pluginName}: Starting documentation link audit...\n`);
 
           const results = this.auditDocLinks();
 
           if (results.broken.length === 0) {
-            console.log(`✅ ${this.pluginName}: All ${results.total} links are valid.\n`);
+            console.log(`✔ ${this.pluginName}: All ${results.total} links are valid.\n`);
             return;
           }
 
@@ -61,7 +61,7 @@ export class DocKitIntegrityPlugin {
           }
 
           console.log(
-            `❌ ${this.pluginName}: Found ${results.broken.length} dead link(s) ` +
+            `✖ ${this.pluginName}: Found ${results.broken.length} dead link(s) ` +
             `out of ${results.total} total links.\n`
           );
         }
@@ -71,9 +71,9 @@ export class DocKitIntegrityPlugin {
     // Hook 3: Summary report at end of compilation
     compiler.hooks.done.tap(this.pluginName, (stats) => {
       if (stats.hasErrors()) {
-        console.log(`\n💥 Build failed - fix dead documentation links before deploying.\n`);
+        console.log(`\nFATAL: Build failed - fix dead documentation links before deploying.\n`);
       } else {
-        console.log(`\n✅ ${this.pluginName}: Documentation integrity verified.\n`);
+        console.log(`\n✔ ${this.pluginName}: Documentation integrity verified.\n`);
       }
     });
   }
@@ -109,11 +109,11 @@ export class DocKitIntegrityPlugin {
         if (validPaths.has(normalised) || validPaths.has(normalised + '/')) {
           results.valid++;
           if (this.options.verbose) {
-            console.log(`   ✅ Valid:  ${relPath} → ${link}`);
+            console.log(`   ✔ Valid:  ${relPath} → ${link}`);
           }
         } else {
           results.broken.push({ file: relPath, link });
-          console.log(`   ❌ Dead:   ${relPath} → ${link}`);
+          console.log(`   ✖ Dead:   ${relPath} → ${link}`);
         }
       }
     }

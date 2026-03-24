@@ -129,7 +129,7 @@ let report = [];
 
 for (const [namespace, properties] of Object.entries(NAMESPACES)) {
   if (!properties) {
-    console.warn(`⚠️  Namespace "${namespace}" not found in schema - skipping`);
+    console.warn(`⚠  Namespace "${namespace}" not found in schema - skipping`);
     continue;
   }
 
@@ -150,12 +150,12 @@ for (const [namespace, properties] of Object.entries(NAMESPACES)) {
       const filePath = path.join(nsDir, `${key}.mdx`);
       await fs.writeFile(filePath, mdx, 'utf-8');
       coverage.generated++;
-      report.push({ status: '✅', option: `${namespace}.${key}`, type: getType(schema, def) });
-      console.log(`  ✅  Generated: ${namespace}.${key}`);
+      report.push({ status: '✔', option: `${namespace}.${key}`, type: getType(schema, def) });
+      console.log(`  ✔  Generated: ${namespace}.${key}`);
     } catch (err) {
       coverage.skipped++;
-      report.push({ status: '❌', option: `${namespace}.${key}`, error: err.message });
-      console.warn(`  ❌  Skipped:   ${namespace}.${key} - ${err.message}`);
+      report.push({ status: '✖', option: `${namespace}.${key}`, error: err.message });
+      console.warn(`  ✖  Skipped:   ${namespace}.${key} - ${err.message}`);
     }
   }
 }
