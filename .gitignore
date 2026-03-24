@@ -2,7 +2,6 @@
 node_modules/
 
 # Generated output - optional, but cleaner to exclude
-project-1-sasot-cli/output/
 project-2-doc-integrity/dist/
 
 # OS files
