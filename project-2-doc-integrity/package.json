@@ -1,0 +1,14 @@
+{
+  "name": "webpack-dockit-integrity-plugin",
+  "version": "1.0.0",
+  "description": "Tapable webpack plugin that validates internal documentation links - fails CI if dead links are found",
+  "type": "module",
+  "scripts": {
+    "check": "npx webpack --config webpack.config.mjs",
+    "check:fix": "echo 'Fix the dead links in docs-mock/ then re-run npm run check'"
+  },
+  "devDependencies": {
+    "webpack": "^5.99.0",
+    "webpack-cli": "^5.0.0"
+  }
+}

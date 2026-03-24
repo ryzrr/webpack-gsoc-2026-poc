@@ -1,0 +1,13 @@
+{
+  "name": "webpack-ajv-playground",
+  "version": "1.0.0",
+  "description": "In-browser AJV config validator PoC - validates webpack configs against WebpackOptions.json",
+  "type": "module",
+  "scripts": {
+    "demo": "node src/playground.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "webpack": "^5.99.0"
+  }
+}

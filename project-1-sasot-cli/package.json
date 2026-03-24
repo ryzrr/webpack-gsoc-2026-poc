@@ -1,0 +1,13 @@
+{
+  "name": "webpack-sasot-cli",
+  "version": "1.0.0",
+  "description": "Schema-as-Source-of-Truth pipeline - generates MDX docs from WebpackOptions.json",
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate-mdx.mjs",
+    "clean": "rm -rf output && mkdir output"
+  },
+  "dependencies": {
+    "webpack": "^5.99.0"
+  }
+}
